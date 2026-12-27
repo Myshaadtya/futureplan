@@ -86,11 +86,12 @@
       opacity: 0;
       animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .delay-1 { animation-delay: 0.12s; }
-    .delay-2 { animation-delay: 0.26s; }
-    .delay-3 { animation-delay: 0.40s; }
-    .delay-4 { animation-delay: 0.54s; }
-    .delay-5 { animation-delay: 0.68s; }
+    .delay-1 { animation-delay: 0.10s; }
+    .delay-2 { animation-delay: 0.22s; }
+    .delay-3 { animation-delay: 0.34s; }
+    .delay-4 { animation-delay: 0.46s; }
+    .delay-5 { animation-delay: 0.58s; }
+    .delay-6 { animation-delay: 0.70s; }
 
     /* Animasi Toast Notifikasi */
     #toast {
@@ -117,15 +118,20 @@
     .btn-luxury:hover::after {
       transform: translateX(100%);
     }
+
+    /* Angka Countdown Tabular agar tidak bergeser saat detik berubah */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
   </style>
 </head>
-<body class="luxury-bg relative flex items-center justify-center p-4 sm:p-6 select-none">
+<body class="luxury-bg relative flex items-center justify-center p-3.5 sm:p-6 select-none">
 
   <!-- Tekstur Grain Kertas Halus -->
   <div class="paper-grain fixed inset-0 pointer-events-none opacity-80"></div>
 
   <!-- Ornamen Botani SVG Minimalis (Sudut Kiri Atas) -->
-  <svg class="fixed -top-8 -left-8 w-44 h-44 sm:w-64 sm:h-64 text-sage/20 pointer-events-none" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <svg class="fixed -top-8 -left-8 w-40 h-40 sm:w-64 sm:h-64 text-sage/20 pointer-events-none" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <path d="M20 180C40 120 85 75 160 40" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
     <path d="M55 125C35 110 30 88 38 72C56 80 62 102 55 125Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.18"/>
     <path d="M82 95C98 112 120 116 136 105C124 90 102 86 82 95Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.15"/>
@@ -134,7 +140,7 @@
   </svg>
 
   <!-- Ornamen Botani SVG Minimalis (Sudut Kanan Bawah) -->
-  <svg class="fixed -bottom-8 -right-8 w-44 h-44 sm:w-64 sm:h-64 text-gold/25 pointer-events-none rotate-180" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <svg class="fixed -bottom-8 -right-8 w-40 h-40 sm:w-64 sm:h-64 text-gold/25 pointer-events-none rotate-180" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <path d="M20 180C40 120 85 75 160 40" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
     <path d="M55 125C35 110 30 88 38 72C56 80 62 102 55 125Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.16"/>
     <path d="M82 95C98 112 120 116 136 105C124 90 102 86 82 95Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.14"/>
@@ -143,7 +149,7 @@
   </svg>
 
   <!-- Notifikasi Toast (Muncul saat tombol diklik) -->
-  <div id="toast" role="status" aria-live="polite" class="fixed top-6 left-1/2 -translate-x-1/2 -translate-y-4 opacity-0 pointer-events-none z-50 bg-olive/95 backdrop-blur-md text-ivory px-5 py-2.5 rounded-full shadow-xl border border-gold/40 text-xs sm:text-sm font-medium flex items-center gap-2 whitespace-nowrap">
+  <div id="toast" role="status" aria-live="polite" class="fixed top-5 left-1/2 -translate-x-1/2 -translate-y-4 opacity-0 pointer-events-none z-50 bg-olive/95 backdrop-blur-md text-ivory px-5 py-2.5 rounded-full shadow-xl border border-gold/40 text-xs sm:text-sm font-medium flex items-center gap-2 whitespace-nowrap">
     <svg class="w-4 h-4 text-gold-light shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20 10 10 0 000-20z" />
     </svg>
@@ -151,50 +157,83 @@
   </div>
 
   <!-- KARTU COVER UTAMA (Arch Editorial Frame) -->
-  <main class="relative w-full max-w-[420px] h-[min(90dvh,720px)] flex items-center justify-center">
+  <main class="relative w-full max-w-[420px] h-[min(92dvh,740px)] flex items-center justify-center">
     <!-- Garis Luar Emas Tipis -->
     <div class="absolute inset-0 arch-card border border-gold/45 pointer-events-none translate-x-1.5 translate-y-1.5 sm:translate-x-2 sm:translate-y-2"></div>
 
     <!-- Wadah Konten Utama -->
-    <section class="relative w-full h-full arch-card bg-ivory/90 backdrop-blur-sm border border-sage/20 shadow-[0_24px_60px_rgba(44,51,37,0.10)] flex flex-col items-center justify-between px-7 py-10 sm:px-10 sm:py-12 text-center">
+    <section class="relative w-full h-full arch-card bg-ivory/90 backdrop-blur-sm border border-sage/20 shadow-[0_24px_60px_rgba(44,51,37,0.10)] flex flex-col items-center justify-between px-6 py-8 sm:px-9 sm:py-10 text-center">
 
       <!-- Bagian Atas: Monogram & Teks Pembuka -->
-      <div class="flex flex-col items-center mt-2 sm:mt-4">
-        <div class="animate-fade-up delay-1 w-11 h-11 rounded-full border border-gold/55 flex items-center justify-center mb-5 bg-ivory shadow-sm">
-          <span class="font-serif italic text-base text-olive tracking-tight">A&amp;T</span>
+      <div class="flex flex-col items-center mt-1 sm:mt-2">
+        <div class="animate-fade-up delay-1 w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-gold/55 flex items-center justify-center mb-3.5 sm:mb-4 bg-ivory shadow-sm">
+          <span class="font-serif italic text-sm sm:text-base text-olive tracking-tight">A&amp;T</span>
         </div>
         <p class="animate-fade-up delay-1 uppercase tracking-[0.34em] text-[10px] sm:text-[11px] text-sage-dark font-medium">
           The Wedding Of
         </p>
       </div>
 
-      <!-- Bagian Tengah: Nama Mempelai & Tanggal -->
-      <div class="my-auto flex flex-col items-center">
-        <h1 class="animate-fade-up delay-2 font-serif text-[3.4rem] sm:text-[4rem] leading-[0.95] text-olive font-medium tracking-tight">
+      <!-- Bagian Tengah: Nama Mempelai, Tanggal & Hitung Mundur -->
+      <div class="my-auto w-full flex flex-col items-center">
+        <h1 class="animate-fade-up delay-2 font-serif text-[3.1rem] sm:text-[3.85rem] leading-[0.94] text-olive font-medium tracking-tight">
           Adit
-          <span class="block text-3xl sm:text-4xl italic font-normal text-gold my-1.5">&amp;</span>
+          <span class="block text-2xl sm:text-3xl italic font-normal text-gold my-1">&amp;</span>
           Tasya
         </h1>
 
         <!-- Garis Dekoratif Tipis -->
-        <div class="animate-fade-up delay-3 flex items-center gap-3 my-5">
-          <span class="w-10 h-px bg-gold/60"></span>
+        <div class="animate-fade-up delay-3 flex items-center gap-3 my-3.5 sm:my-4">
+          <span class="w-9 h-px bg-gold/60"></span>
           <span class="w-1.5 h-1.5 rotate-45 border border-gold/80"></span>
-          <span class="w-10 h-px bg-gold/60"></span>
+          <span class="w-9 h-px bg-gold/60"></span>
         </div>
 
-        <!-- Tanggal Placeholder (Mudah Diganti) -->
-        <p id="wedding-date" class="animate-fade-up delay-3 text-xs sm:text-[13px] tracking-[0.22em] uppercase text-olive/80 font-medium">
+        <!-- Tanggal Acara -->
+        <p id="wedding-date" class="animate-fade-up delay-3 text-[11px] sm:text-[13px] tracking-[0.22em] uppercase text-olive/85 font-medium">
           Selasa, 26 Maret 2028
         </p>
+
+        <!-- Komponen Hitung Mundur Real-Time -->
+        <div id="countdown-wrapper" class="animate-fade-up delay-4 w-full max-w-[290px] mt-3.5 sm:mt-4">
+          <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-2.5">
+            <!-- Hari -->
+            <div class="py-2 px-1 rounded-xl bg-ivory/80 border border-gold/35 shadow-[0_2px_10px_rgba(44,51,37,0.04)] flex flex-col items-center justify-center">
+              <span id="cd-days" class="font-serif tabular-nums text-lg sm:text-[1.35rem] leading-none font-semibold text-olive">00</span>
+              <span class="mt-1 text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-sage-dark font-medium">Hari</span>
+            </div>
+            <!-- Jam -->
+            <div class="py-2 px-1 rounded-xl bg-ivory/80 border border-gold/35 shadow-[0_2px_10px_rgba(44,51,37,0.04)] flex flex-col items-center justify-center">
+              <span id="cd-hours" class="font-serif tabular-nums text-lg sm:text-[1.35rem] leading-none font-semibold text-olive">00</span>
+              <span class="mt-1 text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-sage-dark font-medium">Jam</span>
+            </div>
+            <!-- Menit -->
+            <div class="py-2 px-1 rounded-xl bg-ivory/80 border border-gold/35 shadow-[0_2px_10px_rgba(44,51,37,0.04)] flex flex-col items-center justify-center">
+              <span id="cd-minutes" class="font-serif tabular-nums text-lg sm:text-[1.35rem] leading-none font-semibold text-olive">00</span>
+              <span class="mt-1 text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-sage-dark font-medium">Menit</span>
+            </div>
+            <!-- Detik -->
+            <div class="py-2 px-1 rounded-xl bg-ivory/80 border border-gold/35 shadow-[0_2px_10px_rgba(44,51,37,0.04)] flex flex-col items-center justify-center">
+              <span id="cd-seconds" class="font-serif tabular-nums text-lg sm:text-[1.35rem] leading-none font-semibold text-sage">00</span>
+              <span class="mt-1 text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-sage-dark font-medium">Detik</span>
+            </div>
+          </div>
+
+          <!-- Pesan jika tanggal target sudah lewat -->
+          <div id="countdown-done" class="hidden py-2.5 px-4 rounded-xl bg-sage-soft/75 border border-gold/40">
+            <p class="font-serif italic text-base sm:text-lg text-olive font-medium">
+              Hari Bahagia Telah Tiba
+            </p>
+          </div>
+        </div>
       </div>
 
       <!-- Bagian Bawah: Kartu Sapaan Tamu Dinamis & Tombol Buka Undangan -->
-      <div class="w-full flex flex-col items-center gap-5 mb-1">
+      <div class="w-full flex flex-col items-center gap-3.5 sm:gap-4 mb-0.5">
         <!-- Kotak Sapaan Tamu (?to=Nama+Tamu) -->
-        <div class="animate-fade-up delay-4 w-full max-w-[290px] py-3.5 px-5 rounded-2xl bg-sage-soft/65 border border-sage/20">
-          <p class="text-[11px] tracking-[0.08em] text-olive/70 mb-1">Kepada Yth.</p>
-          <p id="guest-name" class="font-serif text-2xl sm:text-[1.65rem] font-semibold text-olive leading-snug break-words">
+        <div class="animate-fade-up delay-5 w-full max-w-[290px] py-2.5 sm:py-3 px-4 rounded-2xl bg-sage-soft/65 border border-sage/20">
+          <p class="text-[10px] sm:text-[11px] tracking-[0.08em] text-olive/70 mb-0.5">Kepada Yth.</p>
+          <p id="guest-name" class="font-serif text-xl sm:text-[1.5rem] font-semibold text-olive leading-snug break-words">
             Bapak/Ibu/Saudara/i
           </p>
         </div>
@@ -203,7 +242,7 @@
         <button
           id="open-btn"
           type="button"
-          class="animate-fade-up delay-5 btn-luxury inline-flex items-center justify-center gap-2.5 w-full max-w-[240px] py-3.5 px-7 rounded-full bg-sage text-ivory text-xs sm:text-[13px] font-medium tracking-[0.14em] uppercase shadow-[0_10px_24px_rgba(95,111,82,0.28)] hover:bg-sage-dark hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-300 cursor-pointer"
+          class="animate-fade-up delay-6 btn-luxury inline-flex items-center justify-center gap-2.5 w-full max-w-[240px] py-3 sm:py-3.5 px-6 rounded-full bg-sage text-ivory text-xs sm:text-[13px] font-medium tracking-[0.14em] uppercase shadow-[0_10px_24px_rgba(95,111,82,0.28)] hover:bg-sage-dark hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-300 cursor-pointer"
         >
           <!-- Ikon Amplop Minimalis -->
           <svg class="w-4 h-4 text-gold-light shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
@@ -231,7 +270,47 @@
       }
     })();
 
-    // 2. Fungsi Toast Notifikasi
+    // 2. Hitung Mundur (Countdown Timer) Real-Time
+    // Ubah tanggal & jam target di bawah ini (format ISO dengan zona waktu WIB +07:00)
+    (function initCountdown() {
+      const targetDate = new Date('2027-02-27T08:00:00+07:00').getTime();
+
+      const gridEl = document.getElementById('countdown-grid');
+      const doneEl = document.getElementById('countdown-done');
+      const daysEl = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minutesEl = document.getElementById('cd-minutes');
+      const secondsEl = document.getElementById('cd-seconds');
+
+      const pad = (num) => String(num).padStart(2, '0');
+
+      function updateTimer() {
+        const now = Date.now();
+        const distance = targetDate - now;
+
+        if (distance <= 0) {
+          gridEl.classList.add('hidden');
+          doneEl.classList.remove('hidden');
+          if (timerInterval) clearInterval(timerInterval);
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        daysEl.textContent = pad(days);
+        hoursEl.textContent = pad(hours);
+        minutesEl.textContent = pad(minutes);
+        secondsEl.textContent = pad(seconds);
+      }
+
+      updateTimer();
+      const timerInterval = setInterval(updateTimer, 1000);
+    })();
+
+    // 3. Fungsi Toast Notifikasi
     let toastTimer = null;
     function showToast(message) {
       const toast = document.getElementById('toast');
@@ -245,7 +324,7 @@
       }, 2800);
     }
 
-    // 3. Aksi Tombol "Buka Undangan"
+    // 4. Aksi Tombol "Buka Undangan"
     document.getElementById('open-btn').addEventListener('click', () => {
       // TODO: Jika halaman isi undangan sudah siap, aktifkan baris redirect di bawah ini:
       // const currentQuery = window.location.search;

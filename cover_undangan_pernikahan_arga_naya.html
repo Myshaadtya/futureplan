@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The Wedding of Arga &amp; Naya</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Serif Mewah) & Plus Jakarta Sans (Sans-serif Bersih) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Konfigurasi Palet Warna & Tipografi -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F9F7F2',
+            sage: {
+              DEFAULT: '#5F6F52',
+              dark: '#4A573F',
+              soft: '#E6EAE1',
+            },
+            gold: {
+              DEFAULT: '#C5A059',
+              light: '#DEC184',
+            },
+            olive: '#2C3325',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Kunci Full-Screen 100dvh & Non-Scrollable */
+    html, body {
+      height: 100dvh;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #F9F7F2;
+      color: #2C3325;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Gradasi Hangat Organic Luxury + Tekstur Kertas Halus */
+    .luxury-bg {
+      background:
+        radial-gradient(circle at 18% 15%, rgba(95, 111, 82, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 82% 85%, rgba(197, 160, 89, 0.14) 0%, transparent 45%),
+        linear-gradient(180deg, #FBF9F5 0%, #F4EFE6 100%);
+    }
+
+    .paper-grain {
+      background-image: radial-gradient(rgba(44, 51, 37, 0.045) 0.75px, transparent 0.75px);
+      background-size: 20px 20px;
+    }
+
+    /* Bingkai Arch / Lengkung Editorial */
+    .arch-card {
+      border-radius: 9999px 9999px 28px 28px;
+    }
+
+    /* Animasi Masuk Halus (Staggered Fade-Up) */
+    @keyframes fadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      opacity: 0;
+      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.12s; }
+    .delay-2 { animation-delay: 0.26s; }
+    .delay-3 { animation-delay: 0.40s; }
+    .delay-4 { animation-delay: 0.54s; }
+    .delay-5 { animation-delay: 0.68s; }
+
+    /* Animasi Toast Notifikasi */
+    #toast {
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Efek Shimmer Lembut pada Tombol */
+    .btn-luxury {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-luxury::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.75s ease;
+    }
+    .btn-luxury:hover::after {
+      transform: translateX(100%);
+    }
+  </style>
+</head>
+<body class="luxury-bg relative flex items-center justify-center p-4 sm:p-6 select-none">
+
+  <!-- Tekstur Grain Kertas Halus -->
+  <div class="paper-grain fixed inset-0 pointer-events-none opacity-80"></div>
+
+  <!-- Ornamen Botani SVG Minimalis (Sudut Kiri Atas) -->
+  <svg class="fixed -top-8 -left-8 w-44 h-44 sm:w-64 sm:h-64 text-sage/20 pointer-events-none" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M20 180C40 120 85 75 160 40" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M55 125C35 110 30 88 38 72C56 80 62 102 55 125Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.18"/>
+    <path d="M82 95C98 112 120 116 136 105C124 90 102 86 82 95Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.15"/>
+    <path d="M108 72C94 52 96 32 108 20C122 32 124 52 108 72Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.14"/>
+    <path d="M134 54C150 66 172 68 184 56C172 44 150 42 134 54Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.12"/>
+  </svg>
+
+  <!-- Ornamen Botani SVG Minimalis (Sudut Kanan Bawah) -->
+  <svg class="fixed -bottom-8 -right-8 w-44 h-44 sm:w-64 sm:h-64 text-gold/25 pointer-events-none rotate-180" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M20 180C40 120 85 75 160 40" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M55 125C35 110 30 88 38 72C56 80 62 102 55 125Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.16"/>
+    <path d="M82 95C98 112 120 116 136 105C124 90 102 86 82 95Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.14"/>
+    <path d="M108 72C94 52 96 32 108 20C122 32 124 52 108 72Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.12"/>
+    <path d="M134 54C150 66 172 68 184 56C172 44 150 42 134 54Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.10"/>
+  </svg>
+
+  <!-- Notifikasi Toast (Muncul saat tombol diklik) -->
+  <div id="toast" role="status" aria-live="polite" class="fixed top-6 left-1/2 -translate-x-1/2 -translate-y-4 opacity-0 pointer-events-none z-50 bg-olive/95 backdrop-blur-md text-ivory px-5 py-2.5 rounded-full shadow-xl border border-gold/40 text-xs sm:text-sm font-medium flex items-center gap-2 whitespace-nowrap">
+    <svg class="w-4 h-4 text-gold-light shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20 10 10 0 000-20z" />
+    </svg>
+    <span id="toast-message">Halaman isi undangan belum tersedia</span>
+  </div>
+
+  <!-- KARTU COVER UTAMA (Arch Editorial Frame) -->
+  <main class="relative w-full max-w-[420px] h-[min(90dvh,720px)] flex items-center justify-center">
+    <!-- Garis Luar Emas Tipis -->
+    <div class="absolute inset-0 arch-card border border-gold/45 pointer-events-none translate-x-1.5 translate-y-1.5 sm:translate-x-2 sm:translate-y-2"></div>
+
+    <!-- Wadah Konten Utama -->
+    <section class="relative w-full h-full arch-card bg-ivory/90 backdrop-blur-sm border border-sage/20 shadow-[0_24px_60px_rgba(44,51,37,0.10)] flex flex-col items-center justify-between px-7 py-10 sm:px-10 sm:py-12 text-center">
+
+      <!-- Bagian Atas: Monogram & Teks Pembuka -->
+      <div class="flex flex-col items-center mt-2 sm:mt-4">
+        <div class="animate-fade-up delay-1 w-11 h-11 rounded-full border border-gold/55 flex items-center justify-center mb-5 bg-ivory shadow-sm">
+          <span class="font-serif italic text-base text-olive tracking-tight">A&amp;N</span>
+        </div>
+        <p class="animate-fade-up delay-1 uppercase tracking-[0.34em] text-[10px] sm:text-[11px] text-sage-dark font-medium">
+          The Wedding Of
+        </p>
+      </div>
+
+      <!-- Bagian Tengah: Nama Mempelai & Tanggal -->
+      <div class="my-auto flex flex-col items-center">
+        <h1 class="animate-fade-up delay-2 font-serif text-[3.4rem] sm:text-[4rem] leading-[0.95] text-olive font-medium tracking-tight">
+          Arga
+          <span class="block text-3xl sm:text-4xl italic font-normal text-gold my-1.5">&amp;</span>
+          Naya
+        </h1>
+
+        <!-- Garis Dekoratif Tipis -->
+        <div class="animate-fade-up delay-3 flex items-center gap-3 my-5">
+          <span class="w-10 h-px bg-gold/60"></span>
+          <span class="w-1.5 h-1.5 rotate-45 border border-gold/80"></span>
+          <span class="w-10 h-px bg-gold/60"></span>
+        </div>
+
+        <!-- Tanggal Placeholder (Mudah Diganti) -->
+        <p id="wedding-date" class="animate-fade-up delay-3 text-xs sm:text-[13px] tracking-[0.22em] uppercase text-olive/80 font-medium">
+          Sabtu, 28 November 2026
+        </p>
+      </div>
+
+      <!-- Bagian Bawah: Kartu Sapaan Tamu Dinamis & Tombol Buka Undangan -->
+      <div class="w-full flex flex-col items-center gap-5 mb-1">
+        <!-- Kotak Sapaan Tamu (?to=Nama+Tamu) -->
+        <div class="animate-fade-up delay-4 w-full max-w-[290px] py-3.5 px-5 rounded-2xl bg-sage-soft/65 border border-sage/20">
+          <p class="text-[11px] tracking-[0.08em] text-olive/70 mb-1">Kepada Yth.</p>
+          <p id="guest-name" class="font-serif text-2xl sm:text-[1.65rem] font-semibold text-olive leading-snug break-words">
+            Bapak/Ibu/Saudara/i
+          </p>
+        </div>
+
+        <!-- Tombol Buka Undangan -->
+        <button
+          id="open-btn"
+          type="button"
+          class="animate-fade-up delay-5 btn-luxury inline-flex items-center justify-center gap-2.5 w-full max-w-[240px] py-3.5 px-7 rounded-full bg-sage text-ivory text-xs sm:text-[13px] font-medium tracking-[0.14em] uppercase shadow-[0_10px_24px_rgba(95,111,82,0.28)] hover:bg-sage-dark hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-300 cursor-pointer"
+        >
+          <!-- Ikon Amplop Minimalis -->
+          <svg class="w-4 h-4 text-gold-light shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          Buka Undangan
+        </button>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- JAVASCRIPT RINGAN & MUDAH DIEDIT -->
+  <script>
+    // 1. Membaca Nama Tamu dari Parameter URL (?to=Nama+Tamu)
+    (function setGuestNameFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      const guestParam = params.get('to');
+      const guestEl = document.getElementById('guest-name');
+
+      if (guestParam && guestParam.trim() !== '') {
+        guestEl.textContent = guestParam.trim();
+      } else {
+        guestEl.textContent = 'Bapak/Ibu/Saudara/i';
+      }
+    })();
+
+    // 2. Fungsi Toast Notifikasi
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      toast.classList.add('show');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    // 3. Aksi Tombol "Buka Undangan"
+    document.getElementById('open-btn').addEventListener('click', () => {
+      // TODO: Jika halaman isi undangan sudah siap, aktifkan baris redirect di bawah ini:
+      // const currentQuery = window.location.search;
+      // window.location.href = `undangan.html${currentQuery}`;
+
+      // Untuk saat ini, tampilkan notifikasi toast ringan:
+      showToast('Halaman isi undangan belum tersedia');
+    });
+  </script>
+</body>
+</html>
